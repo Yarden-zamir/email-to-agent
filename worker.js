@@ -33,7 +33,7 @@ export default {
     if (!(await verify(env, data, url.searchParams.get("s") ?? ""))) return new Response("Bad link", { status: 403 });
     const { from, to, subject } = JSON.parse(unb64(data));
     const raw = [
-      `From: ${to}`,
+      `From: Email agent <${to}>`,
       `To: ${env.TO}`,
       "Subject: Tomato!",
       `Message-ID: <${crypto.randomUUID()}@${to.split("@")[1]}>`,
@@ -43,9 +43,7 @@ export default {
       "Content-Type: text/plain; charset=utf-8",
       "Content-Transfer-Encoding: 8bit",
       "",
-      `An email to ${to} mentions tomato.`,
-      `From: ${from}`,
-      `Subject: ${subject}`,
+      `${from} wrote to ${to} about tomato. The subject was "${subject}".`,
     ].join("\r\n");
     await env.MAIL.send(new EmailMessage(to, env.TO, raw));
     return new Response("Sent");

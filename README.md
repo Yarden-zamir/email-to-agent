@@ -21,7 +21,7 @@ You need a domain on a free Cloudflare account, Node.js, and a T3 Code with webh
    cp .env.example .env
    ```
 
-2. In T3 Code, add a scheduled task: trigger **Webhook**, a new thread for each run, permission mode **Auto**, and the text of [prompt.md](prompt.md) as the prompt. Put its webhook URL in `.env` as `HOOK_URL`.
+2. In T3 Code, add a project for an empty folder without Git, so runs make no worktrees. Give it a scheduled task: trigger **Webhook**, a new thread for each run, permission mode **Auto**, and the text of [prompt.md](prompt.md) as the prompt. Put its webhook URL in `.env` as `HOOK_URL`.
 
 3. Deploy. Fill in the rest of `.env` (the deploy prints `URL`), then upload it.
 
