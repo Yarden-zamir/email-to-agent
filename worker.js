@@ -9,7 +9,12 @@ export default {
     const data = b64(JSON.stringify(about));
     const res = await fetch(env.HOOK_URL, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      redirect: "manual", // A login page is a failure, not a delivery.
+      headers: {
+        "content-type": "application/json",
+        // Only for a T3 Code behind Cloudflare Access.
+        ...(env.ACCESS_ID && { "cf-access-client-id": env.ACCESS_ID, "cf-access-client-secret": env.ACCESS_SECRET }),
+      },
       body: JSON.stringify({
         id: mail.messageId ?? crypto.randomUUID(),
         ...about,
