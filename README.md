@@ -41,7 +41,7 @@ You need a domain on a free Cloudflare account, Node.js, and a T3 Code with webh
 
    `enable` changes the MX records of the domain. If it already receives mail somewhere else, use another domain.
 
-Send `agent@example.com` an email about tomatoes.
+Send `agent@example.com` an email about tomatoes. If the answer lands in spam, add a Gmail filter for `from:agent@example.com` with **Never send it to Spam**.
 
 ## Know this first
 
@@ -49,5 +49,6 @@ Send `agent@example.com` an email about tomatoes.
 - Every email costs an agent run, spam too.
 - The Worker stores nothing. T3 Code keeps the thread of each run with the email in it. An ignored one is archived, not erased.
 - The agent sees the first 20,000 characters of the text and no attachments.
+- A T3 Code behind Cloudflare Access also needs `ACCESS_ID` and `ACCESS_SECRET` in `.env`: a service token that may reach it.
 
 To do something else with your mail, change `prompt.md` and the message in `worker.js`.
